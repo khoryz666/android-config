@@ -1,0 +1,4 @@
+com.google.android.youtube
+com.google.android.videos # Google TV
+com.google.android.apps.magazines # News
+com.google.android.play.games

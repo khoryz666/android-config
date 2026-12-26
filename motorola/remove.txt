@@ -1,0 +1,4 @@
+# Motorola's own extras differ by model. Add them after the first `phone.sh read`.
+com.google.android.youtube
+com.google.android.videos # Google TV
+com.google.android.play.games

@@ -1,0 +1,38 @@
+# package, then where to get it. No link means the Play Store.
+app.olauncher https://f-droid.org/packages/app.olauncher/ # text home screen
+org.fdroid.fdroid https://f-droid.org/F-Droid.apk
+org.schabi.newpipe https://f-droid.org/packages/org.schabi.newpipe/
+org.mozilla.firefox
+
+# people
+com.whatsapp
+org.telegram.messenger
+com.tencent.mm # WeChat
+com.tencent.mobileqq # QQ
+com.discord
+com.facebook.orca # Messenger
+chat.revolt # Stoat
+
+# work and study
+com.github.android
+com.anthropic.claude
+com.deepseek.chat
+ai.qwenlm.chat.android # Qwen
+notion.id
+ch.protonmail.android
+com.google.android.apps.docs.editors.docs
+com.google.android.apps.docs.editors.sheets
+com.microsoft.teams
+us.zoom.videomeetings
+com.tencent.voov # VooV
+com.linkedin.android
+com.leetcode.android
+com.intsig.camscanner
+
+# out and about
+com.waze
+com.grabtaxi.passenger
+com.airbnb.android
+ctrip.english # Trip.com
+com.shazam.android
+com.baseus.intelligent
