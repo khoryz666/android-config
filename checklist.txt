@@ -1,0 +1,11 @@
+Open Lawnchair and make it the home app
+Restore the home screen from Downloads, in Lawnchair settings under More
+Let only people through in Do Not Disturb
+Sign in to your apps
+Install your bank and payment apps
+Install your government apps
+Install your work and health apps
+Move your authenticator codes
+Move your eSIM
+Add your fingerprint
+Turn off USB debugging, then Developer options

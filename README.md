@@ -1,14 +1,16 @@
 # android-config
 
-My Android phone, kept in Git. One shared list, plus one folder for each system it runs on.
+My Android phone, kept in Git. The same setup on a Pixel, a Motorola and GrapheneOS.
 
 | To change | Edit |
 |---|---|
-| apps and settings on every phone | `common/` |
-| a stock Pixel | `pixel/` |
-| a stock Motorola | `motorola/` |
-| GrapheneOS | `grapheneos/` |
-| apps nobody should see here | `private.txt`, a list of names that Git ignores |
+| apps to have | `apps.txt` |
+| apps to remove, skipped where a phone never had them | `remove.txt` |
+| settings | `settings.txt` |
+| what is done by hand | `checklist.txt` |
+| the home screen | `home.lawnchairbackup`, see below |
+
+Everything here is public. Private apps are never named, only the kind, in the checklist.
 
 ## Set up a phone
 
@@ -16,19 +18,17 @@ Buy it outright and unlocked. A phone on a payment plan can block USB debugging 
 
 1. On GrapheneOS only, open its App Store, install Google Play and sign in.
 2. In Settings, About phone, tap Build number seven times. Then turn on USB debugging in Developer options.
-3. Plug it in, tap Allow, and run `./phone.sh apply`. It finds out which system this is.
+3. Plug it in, tap Allow, and run `./phone.sh apply`.
 4. Tap Install each time the phone shows an app.
+5. Go through the checklist. Press Enter after each line.
 
-`./phone.sh read` lists the apps on the phone that are in no list here. Check it for private ones before you copy any into a public list.
-
-## By hand
-
-- Open Olauncher, make it the home app and choose the words on it.
-- Let only people through in Do Not Disturb.
-- Sign in to apps, move the eSIM, add a fingerprint.
-- If a bank app will not open, turn off USB debugging, then Developer options.
+`./phone.sh read` lists the apps on the phone that are in no list here. Check it for private ones before you copy any into `apps.txt`.
 
 Before choosing GrapheneOS, check that your bank and government apps run on it. Tap to pay with Google Wallet does not.
+
+## The home screen
+
+Arrange it once in Lawnchair, with themed icons on and one app drawer folder for each heading in `apps.txt`. Create a backup in its settings, under More, and save it here as `home.lawnchairbackup`. The next phone gets the same one. That file shows which apps are on the home screen, so keep private ones off it.
 
 ## Undo
 

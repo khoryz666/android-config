@@ -1,0 +1,52 @@
+# package, then where to get it. No link means the Play Store.
+# Each heading is a folder in the app drawer.
+
+# Home screen itself
+app.lawnchair.play
+
+# People
+com.whatsapp
+org.telegram.messenger
+com.tencent.mm # WeChat
+com.tencent.mobileqq # QQ
+com.discord
+com.facebook.orca # Messenger
+chat.revolt # Stoat
+
+# Work
+com.google.android.gm
+ch.protonmail.android
+com.google.android.calendar
+com.microsoft.teams
+us.zoom.videomeetings
+com.google.android.apps.tachyon # Meet
+com.tencent.voov # VooV
+com.linkedin.android
+
+# Study
+notion.id
+com.anthropic.claude
+com.deepseek.chat
+ai.qwenlm.chat.android # Qwen
+com.github.android
+com.leetcode.android
+
+# Files
+com.google.android.apps.docs # Drive
+com.google.android.apps.docs.editors.docs
+com.google.android.apps.docs.editors.sheets
+com.intsig.camscanner
+
+# Travel
+com.google.android.apps.maps
+com.waze
+com.grabtaxi.passenger
+com.airbnb.android
+ctrip.english # Trip.com
+
+# Tools
+org.mozilla.firefox
+org.schabi.newpipe https://f-droid.org/packages/org.schabi.newpipe/
+com.shazam.android
+com.baseus.intelligent
+org.fdroid.fdroid https://f-droid.org/F-Droid.apk
