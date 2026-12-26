@@ -10,9 +10,13 @@ My Android phone, kept in Git. The same setup on a Pixel, a Motorola and Graphen
 | what is done by hand | `checklist.txt` |
 | the home screen | `home.lawnchairbackup`, see below |
 
+![How it fits together](docs/architecture.drawio.svg)
+
 Everything here is public. Private apps are never named, only the kind, in the checklist.
 
 ## Set up a phone
+
+![Setting up a phone](docs/setup-flow.drawio.svg)
 
 Buy it outright and unlocked. A phone on a payment plan can block USB debugging and the bootloader.
 
@@ -35,3 +39,5 @@ Arrange it once in Lawnchair, with themed icons on and one app drawer folder for
 A removed app comes back with `adb shell cmd package install-existing <package>`. The grey screen is under Accessibility, Color correction.
 
 `./test.sh` checks the script against a fake phone.
+
+To back up a phone or move files off it, see [nixos-config](https://github.com/khoryz666/nixos-config).
