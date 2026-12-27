@@ -8,11 +8,12 @@ My Android phone, kept in Git. The same setup on a Pixel, a Motorola and Graphen
 | apps to remove, skipped where a phone never had them | `remove.txt` |
 | settings | `settings.txt` |
 | what is done by hand | `checklist.txt` |
+| apps installed by hand, for reference | `phone-private-apps.txt` |
 | the home screen | `home.lawnchairbackup`, see below |
 
 ![How it fits together](docs/architecture.drawio.svg)
 
-Everything here is public. Private apps are never named, only the kind, in the checklist.
+Everything here is public, including the names of the apps installed by hand.
 
 ## Set up a phone
 

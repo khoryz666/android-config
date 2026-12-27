@@ -1,0 +1,45 @@
+# Installed by hand: phone.sh cannot set these up.
+Bank of China
+MAE
+MyPB
+Ryt Bank
+UOB TMRW MY
+TNG eWallet
+Wise
+Google Wallet
+IBKR Mobile
+moomoo
+MetaMask
+Phantom
+Slush
+Money Recorder
+KWSP i-Akaun
+myPTPTN
+MyTax
+MyDigital ID
+MyJPJ
+JPJeQ
+MyBorderPass
+MyICA Mobile
+Google Authenticator
+Oracle Authenticator
+Company Portal
+hi-hive
+Huawei Health
+Hotlink
+Setel
+Park@Perak
+Penang Smart Parking
+KITS Style
+TAIGU
+MR.DIY Club
+MiX FRiENDS
+ZUS Coffee
+KFC
+Domino's
+foodpanda
+匠人火锅
+Waypoint
+OpenCode
+Rust Book Native
+识典古籍
