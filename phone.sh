@@ -45,9 +45,20 @@ apply)
             || echo "Could not open the page of $package"
         read -rp "Install $package on the phone, then press Enter. "
     done 3< <(lines apps.txt)
-    [ ! -e home.lawnchairbackup ] || adb push home.lawnchairbackup /sdcard/Download/
 
-    while read -r item <&3; do read -rp "[ ] $item "; done 3< <(lines checklist.txt)
+    copied=
+    if [ ! -e home.lawnchairbackup ]; then
+        echo "There is no home.lawnchairbackup here, so arrange the home screen by hand. README.md says how to save it."
+    elif adb push home.lawnchairbackup /sdcard/Download/; then
+        copied=1
+    else
+        echo "Could not copy home.lawnchairbackup to the phone, so arrange the home screen by hand."
+    fi
+
+    while read -r item <&3; do
+        [[ -z $copied && $item == "Restore the home screen"* ]] && continue
+        read -rp "[ ] $item "
+    done 3< <(lines checklist.txt)
     echo "Done"
     ;;
 *) sed -n '3,4s/^# //p' "${BASH_SOURCE[0]}"; exit 1 ;;

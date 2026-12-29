@@ -33,7 +33,7 @@ Before choosing GrapheneOS, check that your bank and government apps run on it. 
 
 ## The home screen
 
-Arrange it once in Lawnchair, with themed icons on and one app drawer folder for each heading in `apps.txt`. Create a backup in its settings, under More, and save it here as `home.lawnchairbackup`. The next phone gets the same one. That file shows which apps are on the home screen, so keep private ones off it.
+Arrange it once in Lawnchair, with themed icons on and one app drawer folder for each heading in `apps.txt`. Create a backup in its settings, under More, and save it here as `home.lawnchairbackup`. Until it is here, `apply` says so and leaves the home screen to you. After that, the next phone gets the same one. That file shows which apps are on the home screen, so keep private ones off it.
 
 ## Undo
 

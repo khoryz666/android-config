@@ -1,4 +1,5 @@
 Open Lawnchair and make it the home app
+# phone.sh finds the next line by its first words, and skips it when it copied no backup.
 Restore the home screen from Downloads, in Lawnchair settings under More
 Let only people through in Do Not Disturb
 Sign in to your apps
