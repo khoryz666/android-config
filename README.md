@@ -27,7 +27,7 @@ Buy it outright and unlocked. A phone on a payment plan can block USB debugging 
 4. Tap Install each time the phone shows an app.
 5. Go through the checklist. Press Enter after each line.
 
-Set up phone runs `./phone.sh apply` in `~/Documents/android-config`, and fetches this repo there first if it is missing. Edits there count at once, before they are committed.
+Set up phone runs `./phone.sh apply` in `~/Documents/android-config`, after getting the newest version from GitHub. Edits there count at once, before they are committed. If they clash with GitHub, or the laptop is offline, it says so and uses what is there.
 
 `./phone.sh read` lists the apps on the phone that are not in `apps.txt`, by package name. The ones installed by hand are always among them. Check it for private ones before you copy any into `apps.txt`.
 
