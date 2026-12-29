@@ -14,9 +14,10 @@ esac
 ADB
 chmod +x "$dir/bin/adb"
 export PATH="$dir/bin:$PATH" LOG="$dir/log"
+# remove.txt has no newline at its end, as some editors leave it.
 echo 'system screen_off_timeout 60000 # one minute' > "$dir/settings.txt"
 printf 'have.it\nneed.play\nneed.link https://example.org/a\n' > "$dir/apps.txt"
-printf 'bloat.here\nbloat.gone\n' > "$dir/remove.txt"
+printf 'bloat.gone\nbloat.here' > "$dir/remove.txt"
 run() { : > "$LOG"; PACKAGES=$1 MAKER=$2 bash "$dir/phone.sh" "$3" <<< $'\n\n\n'; }
 logged() { grep -qF -- "$1" "$LOG" || { echo "missing: $1"; exit 1; }; }
 not_logged() { ! grep -qF -- "$1" "$LOG" || { echo "unexpected: $1"; exit 1; }; }

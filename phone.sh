@@ -9,7 +9,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 on_phone() { adb shell "$@" < /dev/null; }
 
 # lines <file>...: without comments and blank lines; a missing file is empty.
-lines() { cat -- "$@" 2> /dev/null | sed 's/[[:space:]]*#.*//; /^[[:space:]]*$/d' || true; }
+# awk also ends a last line that has no newline, which `read` would drop.
+lines() { cat -- "$@" 2> /dev/null | sed 's/[[:space:]]*#.*//' | awk NF || true; }
 
 packages() { on_phone pm list packages --user 0 "$@" | tr -d '\r' | sed 's/^package://' | sort; }
 
