@@ -37,7 +37,7 @@ Arrange it once in Lawnchair, with themed icons on and one app drawer folder for
 
 ## Undo
 
-A removed app comes back with `adb shell cmd package install-existing <package>`. The grey screen is under Accessibility, Color correction.
+Turn USB debugging on again and plug the phone in. A removed app comes back with `nix shell nixpkgs#android-tools -c adb shell cmd package install-existing <package>`. The grey screen is under Accessibility, Color correction.
 
 `./test.sh` checks the script against a fake phone.
 
