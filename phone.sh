@@ -1,6 +1,6 @@
 #!/usr/bin/env -S nix shell nixpkgs#android-tools -c bash
 # shellcheck shell=bash
-# phone.sh read    list apps on the phone that no list here has. Changes nothing.
+# phone.sh read    list apps on the phone that are not in apps.txt. Changes nothing.
 # phone.sh apply   make a Pixel or Motorola match the lists here, then walk the checklist.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"

@@ -27,7 +27,7 @@ Buy it outright and unlocked. A phone on a payment plan can block USB debugging 
 4. Tap Install each time the phone shows an app.
 5. Go through the checklist. Press Enter after each line.
 
-`./phone.sh read` lists the apps on the phone that are in no list here. Check it for private ones before you copy any into `apps.txt`.
+`./phone.sh read` lists the apps on the phone that are not in `apps.txt`, by package name. The ones installed by hand are always among them. Check it for private ones before you copy any into `apps.txt`.
 
 Before choosing GrapheneOS, check that your bank and government apps run on it. Tap to pay with Google Wallet does not.
 
