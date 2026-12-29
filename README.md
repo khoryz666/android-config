@@ -41,4 +41,4 @@ Turn USB debugging on again and plug the phone in. A removed app comes back with
 
 `./test.sh` checks the script against a fake phone.
 
-To back up a phone or move files off it, see [nixos-config](https://github.com/khoryz666/nixos-config).
+A laptop that runs [nixos-config](https://github.com/khoryz666/nixos-config) can also back up a phone or move files off it. [Back up a phone](https://khoryz666.github.io/nixos-config/everyday.html) says how. That needs File transfer on the phone, not USB debugging.
