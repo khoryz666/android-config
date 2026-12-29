@@ -1,7 +1,8 @@
 #!/usr/bin/env -S nix shell nixpkgs#android-tools -c bash
 # shellcheck shell=bash
 # phone.sh read    list apps on the phone that are not in apps.txt. Changes nothing.
-# phone.sh apply   make a Pixel or Motorola match the lists here, then walk the checklist.
+# phone.sh apply   make a Pixel match the lists here, then walk the checklist.
+# nixos-config runs apply from Settings > Set up phone.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -16,7 +17,7 @@ packages() { on_phone pm list packages --user 0 "$@" | tr -d '\r' | sed 's/^pack
 
 has() { grep -qxF -- "$1" <<< "$installed"; }
 
-adb get-state > /dev/null || { echo "Turn on USB debugging and accept the prompt on the phone."; exit 1; }
+adb get-state > /dev/null || { echo "Turn on USB debugging on the phone, plug it in and tap Allow. README.md says where. Then do this again."; exit 1; }
 
 case "${1:-}" in
 read)
@@ -24,10 +25,8 @@ read)
     comm -23 - <(lines apps.txt | awk '{print $1}' | sort -u) <<< "$apps"
     ;;
 apply)
-    case "$(on_phone getprop ro.product.manufacturer | tr -d '\r')" in
-    Google | motorola) ;;
-    *) echo "This is not a Pixel or a Motorola. Nothing changed."; exit 1 ;;
-    esac
+    [ "$(on_phone getprop ro.product.manufacturer | tr -d '\r')" = Google ] \
+        || { echo "This is not a Pixel. Nothing changed."; exit 1; }
     installed=$(packages)
 
     while read -r namespace key value; do

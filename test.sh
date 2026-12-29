@@ -35,14 +35,14 @@ logged 'market://details?id=need.play'; logged 'https://example.org/a'; not_logg
 # The restore is only asked for when the backup is on the phone.
 all='have.it need.play need.link'
 { grep '^Restore the home screen' "$(dirname "$0")/checklist.txt"; echo 'Add your fingerprint'; } > "$dir/checklist.txt"
-run "$all" motorola apply 1 | grep 'There is no home.lawnchairbackup' > /dev/null
+run "$all" Google apply 1 | grep 'There is no home.lawnchairbackup' > /dev/null
 not_logged push
 touch "$dir/home.lawnchairbackup"
-PUSH=1 run "$all" motorola apply 1 | grep 'Could not copy home.lawnchairbackup' > /dev/null
-run "$all" motorola apply 2 > /dev/null
+PUSH=1 run "$all" Google apply 1 | grep 'Could not copy home.lawnchairbackup' > /dev/null
+run "$all" Google apply 2 > /dev/null
 logged 'push home.lawnchairbackup'
-if run "$all" motorola apply 1 > /dev/null; then echo "did not ask for the restore"; exit 1; fi
+if run "$all" Google apply 1 > /dev/null; then echo "did not ask for the restore"; exit 1; fi
 
-if run 'have.it' Xiaomi apply > /dev/null; then echo "applied to a Xiaomi"; exit 1; fi
+if run 'have.it' motorola apply > /dev/null; then echo "applied to a Motorola"; exit 1; fi
 not_logged put
 echo ok

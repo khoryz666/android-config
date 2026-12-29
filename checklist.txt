@@ -9,4 +9,5 @@ Install your work and health apps
 Move your authenticator codes
 Move your eSIM
 Add your fingerprint
+Back up the phone: on the laptop press Win+X and choose Back up phone
 Turn off USB debugging, then Developer options

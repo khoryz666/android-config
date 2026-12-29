@@ -1,6 +1,6 @@
 # android-config
 
-My Android phone, kept in Git. The same setup on a Pixel, a Motorola and GrapheneOS.
+My Google Pixel, kept in Git. The same setup on its own Android and on GrapheneOS. It is run from a laptop with [nixos-config](https://github.com/khoryz666/nixos-config), which already has all it needs.
 
 | To change | Edit |
 |---|---|
@@ -23,9 +23,11 @@ Buy it outright and unlocked. A phone on a payment plan can block USB debugging 
 
 1. On GrapheneOS only, open its App Store, install Google Play and sign in.
 2. In Settings, About phone, tap Build number seven times. Then turn on USB debugging in Developer options.
-3. Plug it in, tap Allow, and run `./phone.sh apply`.
+3. Plug it in and tap Allow. On the laptop press **Win+X** and choose **Set up phone**. It stops on any phone that is not a Pixel.
 4. Tap Install each time the phone shows an app.
 5. Go through the checklist. Press Enter after each line.
+
+Set up phone runs `./phone.sh apply` in `~/Documents/android-config`, and fetches this repo there first if it is missing. Edits there count at once, before they are committed.
 
 `./phone.sh read` lists the apps on the phone that are not in `apps.txt`, by package name. The ones installed by hand are always among them. Check it for private ones before you copy any into `apps.txt`.
 
@@ -35,10 +37,14 @@ Before choosing GrapheneOS, check that your bank and government apps run on it. 
 
 Arrange it once in Lawnchair, with themed icons on and one app drawer folder for each heading in `apps.txt`. Create a backup in its settings, under More, and save it here as `home.lawnchairbackup`. Until it is here, `apply` says so and leaves the home screen to you. After that, the next phone gets the same one. That file shows which apps are on the home screen, so keep private ones off it.
 
+## Backups
+
+This repo holds the setup. nixos-config backs up the files. Press **Win+X** on the laptop and choose **Back up phone**, or **Move phone files** to make room. Both need File transfer on the phone, not USB debugging. [Back up an Android phone](https://khoryz666.github.io/nixos-config/everyday.html) says how, and what a backup leaves out.
+
+In a terminal these are `backup-setup phone` and `phone move`, and Set up phone is `phone setup`.
+
 ## Undo
 
 Turn USB debugging on again and plug the phone in. A removed app comes back with `nix shell nixpkgs#android-tools -c adb shell cmd package install-existing <package>`. The grey screen is under Accessibility, Color correction.
 
 `./test.sh` checks the script against a fake phone.
-
-A laptop that runs [nixos-config](https://github.com/khoryz666/nixos-config) can also back up a phone or move files off it. [Back up a phone](https://khoryz666.github.io/nixos-config/everyday.html) says how. That needs File transfer on the phone, not USB debugging.
