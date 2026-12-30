@@ -45,4 +45,9 @@ if run "$all" Google apply 1 > /dev/null; then echo "did not ask for the restore
 
 if run 'have.it' motorola apply > /dev/null; then echo "applied to a Motorola"; exit 1; fi
 not_logged put
+
+: > "$LOG"
+if bash "$dir/phone.sh" > "$dir/usage"; then echo "accepted missing command"; exit 1; fi
+grep -q 'phone.sh read' "$dir/usage"
+not_logged get-state
 echo ok

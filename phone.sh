@@ -17,9 +17,14 @@ packages() { on_phone pm list packages --user 0 "$@" | tr -d '\r' | sed 's/^pack
 
 has() { grep -qxF -- "$1" <<< "$installed"; }
 
+case "${1:-}" in
+read|apply) ;;
+*) sed -n '3,4s/^# //p' "${BASH_SOURCE[0]}"; exit 1 ;;
+esac
+
 adb get-state > /dev/null || { echo "Turn on USB debugging on the phone, plug it in and tap Allow. README.md says where. Then do this again."; exit 1; }
 
-case "${1:-}" in
+case "$1" in
 read)
     apps=$(packages -3)
     comm -23 - <(lines apps.txt | awk '{print $1}' | sort -u) <<< "$apps"
