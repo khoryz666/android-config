@@ -38,12 +38,16 @@ apply)
         if has "$package"; then on_phone pm uninstall --user 0 "$package" || echo "Kept: $package"; fi
     done < <(lines remove.txt)
 
+    # Read whole first, to say how many are left.
+    mapfile -t apps < <(lines apps.txt | while read -r package link; do has "$package" || echo "$package $link"; done)
+    n=0
     while read -r package link <&3; do
-        has "$package" && continue
+        [ -n "$package" ] || continue
+        n=$((n + 1))
         on_phone am start -a android.intent.action.VIEW -d "'${link:-market://details?id=$package}'" > /dev/null \
             || echo "Could not open the page of $package"
-        read -rp "Install $package on the phone, then press Enter. "
-    done 3< <(lines apps.txt)
+        read -rp "App $n of ${#apps[@]}: install $package on the phone, then press Enter. "
+    done 3< <(printf '%s\n' "${apps[@]}")
 
     copied=
     if [ ! -e home.lawnchairbackup ]; then
@@ -54,10 +58,10 @@ apply)
         echo "Could not copy home.lawnchairbackup to the phone, so arrange the home screen by hand."
     fi
 
-    while read -r item <&3; do
-        [[ -z $copied && $item == "Restore the home screen"* ]] && continue
-        read -rp "[ ] $item "
-    done 3< <(lines checklist.txt)
+    mapfile -t items < <(lines checklist.txt | if [ -n "$copied" ]; then cat; else sed '/^Restore the home screen/d'; fi)
+    for n in "${!items[@]}"; do
+        read -rp "$((n + 1)) of ${#items[@]}: ${items[n]} "
+    done
     echo "Done"
     ;;
 *) sed -n '3,4s/^# //p' "${BASH_SOURCE[0]}"; exit 1 ;;
