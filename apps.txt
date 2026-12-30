@@ -25,7 +25,6 @@ com.linkedin.android
 
 # Study
 notion.id
-com.anthropic.claude
 com.deepseek.chat
 ai.qwenlm.chat.android # Qwen
 com.github.android
